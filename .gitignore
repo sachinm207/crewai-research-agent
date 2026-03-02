@@ -1,8 +1,10 @@
 # Environment
 .env
 
-# Internal notes
+# Internal notes and writeups (not for public repo)
 miscellaneous.md
+blog.md
+simple-explanation.md
 
 # Python
 __pycache__/

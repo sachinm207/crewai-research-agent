@@ -4,6 +4,18 @@
 Spec: `SPEC.md`
 Repo: `crewai-research-agent`
 LLM: DeepSeek API (`deepseek-chat`)
+Approach: Iterative development — one agent at a time, validate before adding next
+
+---
+
+## Iterative Development Principle
+
+Each agent is built, tested, and manually validated before the next agent is added.
+No new agent is introduced until the previous one is confirmed working.
+
+```
+Add agent → smoke test → manual check → add tools → integration test → validate → next agent
+```
 
 ---
 
@@ -11,123 +23,182 @@ LLM: DeepSeek API (`deepseek-chat`)
 
 ---
 
-### TASK 1 — Repo Scaffold
-**Goal:** Establish the base project structure so every subsequent task has a home.
-
-- [x] 1.0 Read SPEC.md §8 (Project Structure) — confirm scaffold matches spec before creating anything
-- [x] 1.1 Create directory structure: `src/`, `outputs/`
-- [x] 1.2 Add `outputs/.gitkeep` (track folder, ignore generated files)
-- [x] 1.3 Commit `SPEC.md` + `PROJECT_PLAN.md`
-- [x] 1.N Verify: `src/` and `outputs/` exist, first commit made, structure matches SPEC.md §8
+### TASK 1 — Repo Scaffold ✅
+- [x] 1.0 Read SPEC.md §8 — confirm scaffold matches spec
+- [x] 1.1 Create `src/`, `outputs/` directories
+- [x] 1.2 Add `.gitkeep` files
+- [x] 1.3 Commit SPEC.md + PROJECT_PLAN.md
+- [x] 1.N Verified: structure matches SPEC.md §8
 
 ---
 
-### TASK 2 — Dependencies & Environment
-**Goal:** Pin all dependencies and document required environment variables.
-
-- [ ] 2.0 Read SPEC.md §5 (Workflow) and §7 (Constraints) — confirm required packages and env vars
-- [ ] 2.1 Create `requirements.txt` with pinned versions:
-  - `crewai`, `crewai-tools`, `python-dotenv`
-- [ ] 2.2 Create `.env.example` with placeholders:
-  - `DEEPSEEK_API_KEY=your_key_here`
-  - `SERPER_API_KEY=your_key_here`
-- [ ] 2.3 Verify `.gitignore` covers `.env`, `miscellaneous.md`, `__pycache__`, `.venv`, `outputs/*.md`
-- [ ] 2.N Verify: running `pip install -r requirements.txt` succeeds; `.env` is gitignored per SPEC.md §7
+### TASK 2 — Dependencies & Environment ✅
+- [x] 2.0 Read SPEC.md §5, §7 — confirm packages and constraints
+- [x] 2.1 Create `requirements.txt`
+- [x] 2.2 Create `.env.example`
+- [x] 2.3 Verify `.gitignore`
+- [x] 2.N Verified: `.env` gitignored, packages install cleanly
 
 ---
 
-### TASK 3 — Agent Definitions
-**Goal:** Define all three agents per the spec — roles, goals, backstories, LLM config.
+### TASK 3 — Research Agent (Iteration 1)
+**Goal:** Add Research Agent only. Validate before touching anything else.
 
-- [ ] 3.0 Read SPEC.md §3 (Agent Roles) — keep it open while writing agents.py
-- [ ] 3.1 Create `src/agents.py`
-- [ ] 3.2 Implement `ResearchAgent` — role, goal, backstory match SPEC.md §3 exactly
-- [ ] 3.3 Implement `AnalystAgent` — role, goal, backstory match SPEC.md §3 exactly
-- [ ] 3.4 Implement `WriterAgent` — role, goal, backstory match SPEC.md §3 exactly
-- [ ] 3.5 Configure DeepSeek LLM; load API key from environment via python-dotenv
-- [ ] 3.N Verify: each agent's role/goal matches SPEC.md §3 word-for-word intent; no agent has tools yet (that's Task 4)
+- [ ] 3.0 Read SPEC.md §3 (Research Agent row only)
+- [ ] 3.1 Create `src/agents.py` with `make_research_agent()` only
+- [ ] 3.2 Manually verify: instantiate agent in Python shell, print role/goal
+- [ ] 3.N Verify role + goal match SPEC.md §3 exactly
 
 ---
 
-### TASK 4 — Tool Integration
-**Goal:** Attach the correct tools to agents per the spec's tool contracts.
+### TASK 4 — Smoke Tests: Research Agent
+**Goal:** Automated test confirms agent instantiates correctly.
 
-- [ ] 4.0 Read SPEC.md §4 (Tool Contracts) — confirm which tool goes to which agent
-- [ ] 4.1 Create `src/tools.py`
-- [ ] 4.2 Instantiate `SerperDevTool` → Research Agent only (per SPEC.md §4)
-- [ ] 4.3 Instantiate `ScrapeWebsiteTool` → Research Agent only (per SPEC.md §4)
-- [ ] 4.4 Instantiate `FileWriterTool` → Writer Agent only (per SPEC.md §4)
-- [ ] 4.5 Update `src/agents.py` to accept and attach tools
-- [ ] 4.N Verify: tool assignments match SPEC.md §4 exactly; Analyst Agent has no tools (pure reasoning per spec)
-
----
-
-### TASK 5 — Tasks, Crew & CLI
-**Goal:** Wire agents into a sequential Crew and expose a CLI entry point.
-
-- [ ] 5.0 Read SPEC.md §2 (Inputs & Outputs) and §5 (Workflow) — confirm CLI shape and process type
-- [ ] 5.1 Create `src/tasks.py` — one Task per agent:
-  - `research_task` — finds 5-7 sources, outputs raw notes with URLs (per SPEC.md §3)
-  - `analysis_task` — extracts 3-5 key findings (per SPEC.md §3)
-  - `writing_task` — produces markdown report with all sections (per SPEC.md §2)
-- [ ] 5.2 Create `src/main.py`:
-  - Parse `--topic` CLI argument (per SPEC.md §2)
-  - Assemble Crew with sequential process (per SPEC.md §5)
-  - `crew.kickoff(inputs={"topic": topic})`
-- [ ] 5.3 Smoke test with a simple topic
-- [ ] 5.N Verify: `python src/main.py --topic "test"` runs end-to-end; process is sequential per SPEC.md §5
+- [ ] 4.0 Create `tests/` directory + `tests/__init__.py`
+- [ ] 4.1 Create `tests/test_agents.py`:
+  - `test_research_agent_role()` — assert role == "Web Researcher"
+  - `test_research_agent_goal()` — assert "5-7" in goal
+  - `test_research_agent_no_tools()` — assert tools list is empty at instantiation
+- [ ] 4.2 Run `pytest tests/` — must pass before proceeding
+- [ ] 4.N All assertions pass; green
 
 ---
 
-### TASK 6 — Output & Reporting
-**Goal:** Ensure output is well-structured, timestamped, and saved correctly.
+### TASK 5 — Research Agent + Tools (Iteration 2)
+**Goal:** Attach search and scraper tools. Validate tool attachment.
 
-- [ ] 6.0 Read SPEC.md §2 (Output format and sections) — confirm required report structure
-- [ ] 6.1 Ensure report saves to `outputs/report_<YYYYMMDD_HHMMSS>.md` (per SPEC.md §2)
-- [ ] 6.2 Verify report contains all sections: Title, Executive Summary, Key Findings, Sources (per SPEC.md §2)
-- [ ] 6.3 Test with 3 different topics (per SPEC.md §6 success criteria)
-- [ ] 6.4 Add `outputs/sample_report.md` as committed example
-- [ ] 6.N Verify all 5 success criteria in SPEC.md §6 are met
-
----
-
-### TASK 7 — Documentation
-**Goal:** Make the project resume-ready with professional documentation.
-
-- [ ] 7.0 Read SPEC.md §1 (Problem Statement) — README intro must reflect this accurately
-- [ ] 7.1 Write `README.md`:
-  - Project overview (what it does, what you learn)
-  - Architecture diagram (ASCII, must match SPEC.md §5 workflow diagram)
-  - Prerequisites and setup instructions
-  - Usage with examples (must match SPEC.md §2 example invocation)
-  - Key concepts learned (agents, tools, sequential process)
-- [ ] 7.2 Add module-level docstrings to `agents.py`, `tasks.py`, `tools.py`, `main.py`
-- [ ] 7.N Verify: README examples actually work; architecture diagram matches SPEC.md §5
+- [ ] 5.0 Read SPEC.md §4 (Research Agent tool row only)
+- [ ] 5.1 Create `src/tools.py` with `get_research_tools()` only
+- [ ] 5.2 Update `make_research_agent(tools=[])` to accept and attach tools
+- [ ] 5.3 Manually verify: agent has 2 tools attached
+- [ ] 5.N Tool count == 2; correct tool types
 
 ---
 
-### TASK 8 — Final Polish
-**Goal:** Clean up, verify every success criterion, and tag the release.
+### TASK 6 — Integration Tests: Research Agent + Tools
+**Goal:** Automated tests confirm tool attachment and types.
 
-- [ ] 8.0 Read SPEC.md §6 (Success Criteria) and §7 (Constraints) — this is the final checklist
-- [ ] 8.1 Verify every item in SPEC.md §6 is met — check off each one explicitly
-- [ ] 8.2 Verify every constraint in SPEC.md §7 is satisfied
-- [ ] 8.3 Remove debug print statements or temporary code
-- [ ] 8.4 Confirm `.env` is not tracked: `git status` should not show it
-- [ ] 8.5 Tag release: `git tag v1.0.0`
-- [ ] 8.N All SPEC.md §6 success criteria checked — project complete
+- [ ] 6.0 Add `test_research_agent_has_tools()` to `tests/test_agents.py`
+- [ ] 6.1 Create `tests/test_tools.py`:
+  - `test_research_tools_count()` — assert len == 2
+  - `test_research_tools_types()` — assert SerperDevTool and ScrapeWebsiteTool
+- [ ] 6.2 Run `pytest tests/` — must pass before proceeding
+- [ ] 6.N All tests pass
+
+---
+
+### TASK 7 — Analyst Agent (Iteration 3)
+**Goal:** Add Analyst Agent. Wire Research → Analyst. Validate 2-agent handoff.
+
+- [ ] 7.0 Read SPEC.md §3 (Analyst Agent row)
+- [ ] 7.1 Add `make_analyst_agent()` to `src/agents.py`
+- [ ] 7.2 Create `src/tasks.py` with `research_task` and `analysis_task`
+- [ ] 7.3 Create minimal `src/main.py` — 2-agent crew, sequential, run with test topic
+- [ ] 7.4 Manually validate: Research → Analyst handoff works
+- [ ] 7.N Analyst output contains structured findings; no errors
+
+---
+
+### TASK 8 — Tests: Analyst Agent + 2-Agent Pipeline
+**Goal:** Automated tests for Analyst Agent and pipeline.
+
+- [ ] 8.0 Add `test_analyst_agent_role()` and `test_analyst_agent_no_tools()` to `tests/test_agents.py`
+- [ ] 8.1 Create `tests/test_tasks.py`:
+  - `test_task_descriptions_non_empty()`
+  - `test_task_agent_assignments()`
+- [ ] 8.2 Run `pytest tests/` — must pass before proceeding
+- [ ] 8.N All tests pass; Analyst has no tools confirmed
+
+---
+
+### TASK 9 — Writer Agent + Full Pipeline (Iteration 4)
+**Goal:** Add Writer Agent. Complete all three agents. Validate full pipeline.
+
+- [ ] 9.0 Read SPEC.md §3 (Writer) and §2 (Output format)
+- [ ] 9.1 Add `make_writer_agent(tools=[])` to `src/agents.py`
+- [ ] 9.2 Add `get_writer_tools()` to `src/tools.py`
+- [ ] 9.3 Add `writing_task` to `src/tasks.py`
+- [ ] 9.4 Update `src/main.py` — full 3-agent crew with `--topic` CLI argument
+- [ ] 9.5 Run: `python src/main.py --topic "test topic"`
+- [ ] 9.6 Manually verify: report saved to `outputs/`, all sections present
+- [ ] 9.N Report has Title, Executive Summary, Key Findings, Sources per SPEC.md §2
+
+---
+
+### TASK 10 — End-to-End Tests + Output Validation
+**Goal:** Full test suite covering Writer, pipeline, and output format.
+
+- [ ] 10.0 Add `test_writer_agent_role()` and `test_writer_agent_has_tools()` to `tests/test_agents.py`
+- [ ] 10.1 Create `tests/test_pipeline.py`:
+  - `test_main_importable()` — import main without errors
+  - `test_output_file_created()` — run crew, assert file exists in `outputs/`
+  - `test_output_contains_sections()` — assert required markdown headers present
+- [ ] 10.2 Run `pytest tests/` — full suite must pass
+- [ ] 10.N All tests pass end-to-end
+
+---
+
+### TASK 11 — Observability (Langfuse)
+**Goal:** Add tracing so every agent step is visible.
+
+- [ ] 11.0 Add `langfuse` to `requirements.txt`; add `LANGFUSE_*` keys to `.env.example`
+- [ ] 11.1 Integrate Langfuse callback in `src/main.py`
+- [ ] 11.2 Run a topic, verify traces in Langfuse dashboard
+- [ ] 11.N Traces visible; no errors added by observability
+
+---
+
+### TASK 12 — Output & Sample Report
+**Goal:** Timestamped reports, sample committed.
+
+- [ ] 12.0 Read SPEC.md §2 — confirm filename format and sections
+- [ ] 12.1 Ensure filename is `outputs/report_<YYYYMMDD_HHMMSS>.md`
+- [ ] 12.2 Test with 3 different topics
+- [ ] 12.3 Commit `outputs/sample_report.md`
+- [ ] 12.N All 5 success criteria in SPEC.md §6 met
+
+---
+
+### TASK 13 — Documentation
+**Goal:** Resume-ready README, docstrings, writeups.
+
+- [ ] 13.0 Read SPEC.md §1 — README intro must match problem statement
+- [ ] 13.1 Complete `README.md` — fill all TODO placeholders
+- [ ] 13.2 Add Google-style docstrings to all `.py` files
+- [ ] 13.3 Write `blog.md` (1200–1500 words)
+- [ ] 13.4 Write `simple-explanation.md` (200–300 words)
+- [ ] 13.N README examples work; diagram matches SPEC.md §5
+
+---
+
+### TASK 14 — Final Polish
+**Goal:** Clean up, verify, tag release.
+
+- [ ] 14.0 Read SPEC.md §6 + §7 — final checklist
+- [ ] 14.1 Verify all SPEC.md §6 success criteria
+- [ ] 14.2 Verify all SPEC.md §7 constraints
+- [ ] 14.3 Run full `pytest tests/` — all green
+- [ ] 14.4 Confirm `.env` not tracked
+- [ ] 14.5 Tag: `git tag v1.0.0`
+- [ ] 14.N Ship it
 
 ---
 
 ## Progress Tracker
 
-| Task | Status |
-|------|--------|
-| Task 1 — Repo Scaffold | done |
-| Task 2 — Dependencies & Environment | pending |
-| Task 3 — Agent Definitions | pending |
-| Task 4 — Tool Integration | pending |
-| Task 5 — Tasks, Crew & CLI | pending |
-| Task 6 — Output & Reporting | pending |
-| Task 7 — Documentation | pending |
-| Task 8 — Final Polish | pending |
+| Task | Description | Status |
+|------|-------------|--------|
+| Task 1 | Repo Scaffold | done |
+| Task 2 | Dependencies & Environment | done |
+| Task 3 | Research Agent (Iteration 1) | done |
+| Task 4 | Smoke Tests: Research Agent | pending |
+| Task 5 | Research Agent + Tools (Iteration 2) | pending |
+| Task 6 | Integration Tests: Research Agent + Tools | pending |
+| Task 7 | Analyst Agent (Iteration 3) | pending |
+| Task 8 | Tests: Analyst + 2-Agent Pipeline | pending |
+| Task 9 | Writer Agent + Full Pipeline (Iteration 4) | pending |
+| Task 10 | End-to-End Tests + Output Validation | pending |
+| Task 11 | Observability (Langfuse) | pending |
+| Task 12 | Output & Sample Report | pending |
+| Task 13 | Documentation | pending |
+| Task 14 | Final Polish | pending |
