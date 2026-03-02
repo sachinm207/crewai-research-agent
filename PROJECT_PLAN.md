@@ -192,7 +192,7 @@ Add agent → smoke test → manual check → add tools → integration test →
 | Task 2 | Dependencies & Environment | done |
 | Task 3 | Research Agent (Iteration 1) | done |
 | Task 4 | Smoke Tests: Research Agent | done |
-| Task 5 | Research Agent + Tools (Iteration 2) | pending |
+| Task 5 | Research Agent + Tools (Iteration 2) | done |
 | Task 6 | Integration Tests: Research Agent + Tools | pending |
 | Task 7 | Analyst Agent (Iteration 3) | pending |
 | Task 8 | Tests: Analyst + 2-Agent Pipeline | pending |
