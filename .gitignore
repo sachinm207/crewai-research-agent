@@ -1,0 +1,31 @@
+# Environment
+.env
+
+# Internal notes
+miscellaneous.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Generated reports (keep sample, ignore the rest)
+outputs/*.md
+!outputs/sample_report.md
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
