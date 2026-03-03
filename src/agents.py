@@ -3,6 +3,7 @@ Agent definitions for the CrewAI Research Agent system.
 
 Provides factory functions for creating specialised CrewAI agents:
   - make_research_agent: searches the web and extracts raw notes
+  - make_analyst_agent:  filters noise and extracts key findings
 """
 
 import os
@@ -49,5 +50,31 @@ def make_research_agent(tools: Optional[list] = None) -> Agent:
         ),
         llm=_llm,
         tools=tools,
+        verbose=True,
+    )
+
+
+def make_analyst_agent() -> Agent:
+    """Create and return the Research Analyst agent.
+
+    This agent has no tools — it reasons purely over the research notes
+    passed to it by the Research Agent.
+
+    Returns:
+        Configured CrewAI Agent with Research Analyst role.
+    """
+    return Agent(
+        role="Research Analyst",
+        goal=(
+            "Read the raw research notes, remove noise and duplicates, "
+            "and identify the 3-5 most important findings with supporting evidence."
+        ),
+        backstory=(
+            "You are a senior research analyst trained to cut through information overload. "
+            "You distinguish signal from noise, spot patterns across sources, "
+            "and produce concise, evidence-backed findings."
+        ),
+        llm=_llm,
+        tools=[],
         verbose=True,
     )

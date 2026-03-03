@@ -1,8 +1,9 @@
 """
 Task definitions for the CrewAI Research Agent system.
 
-Defines one Task per agent per SPEC.md §3.
-Tasks are added incrementally as agents are introduced.
+Defines one Task per agent per SPEC.md §3:
+  - make_research_task: instructs the researcher to find and extract sources
+  - make_analysis_task: instructs the analyst to extract key findings
 """
 
 from crewai import Agent, Task
@@ -29,6 +30,35 @@ def make_research_task(agent: Agent) -> Task:
         expected_output=(
             "A structured list of bullet-point notes covering the key facts about {topic}, "
             "each accompanied by the source URL. Minimum 5 sources."
+        ),
+        agent=agent,
+    )
+
+
+def make_analysis_task(agent: Agent) -> Task:
+    """Create the analysis task for the Research Analyst agent.
+
+    Receives the research notes from the previous task via CrewAI's
+    context passing mechanism.
+
+    Args:
+        agent: The Research Analyst agent that will execute this task.
+
+    Returns:
+        Task instructing the agent to extract 3-5 key findings from research notes.
+    """
+    return Task(
+        description=(
+            "You will receive raw research notes about: {topic}\n\n"
+            "Your job is to:\n"
+            "1. Remove duplicate information and noise\n"
+            "2. Identify the 3-5 most important findings\n"
+            "3. Back each finding with evidence from the sources\n"
+            "4. Present findings as clear, concise bullet points"
+        ),
+        expected_output=(
+            "A list of 3-5 key findings about {topic}, each as a concise bullet point "
+            "with supporting evidence and the source it came from."
         ),
         agent=agent,
     )
