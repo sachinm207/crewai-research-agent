@@ -40,6 +40,32 @@ class TestResearchAgent:
         assert agent1.tools is not agent2.tools
 
 
+class TestWriterAgent:
+    """Smoke tests for the Technical Writer agent.
+
+    Uses writer_agent and writer_agent_with_tools fixtures from conftest.py.
+    Same fixture pattern as TestAnalystAgent — consistent across all agents.
+    """
+
+    def test_role(self, writer_agent):
+        """Agent role must match SPEC.md §3 exactly."""
+        assert writer_agent.role == "Technical Writer"
+
+    def test_no_tools_by_default(self, writer_agent):
+        """Writer agent has no tools when instantiated without them."""
+        assert writer_agent.tools == []
+
+    def test_has_file_writer_tool(self, writer_agent_with_tools):
+        """Writer agent must have exactly 1 tool — FileWriterTool per SPEC.md §4."""
+        assert len(writer_agent_with_tools.tools) == 1
+
+    def test_goal_mentions_report_sections(self, writer_agent):
+        """Goal must reference the required report sections per SPEC.md §2."""
+        assert "Executive Summary" in writer_agent.goal
+        assert "Key Findings" in writer_agent.goal
+        assert "Sources" in writer_agent.goal
+
+
 class TestAnalystAgent:
     """Smoke tests for the Research Analyst agent.
 
