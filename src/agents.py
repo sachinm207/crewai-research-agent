@@ -4,6 +4,7 @@ Agent definitions for the CrewAI Research Agent system.
 Provides factory functions for creating specialised CrewAI agents:
   - make_research_agent: searches the web and extracts raw notes
   - make_analyst_agent:  filters noise and extracts key findings
+  - make_writer_agent:   writes the final structured markdown report
 """
 
 import os
@@ -76,5 +77,34 @@ def make_analyst_agent() -> Agent:
         ),
         llm=_llm,
         tools=[],
+        verbose=True,
+    )
+
+
+def make_writer_agent(tools: Optional[list] = None) -> Agent:
+    """Create and return the Technical Writer agent.
+
+    Args:
+        tools: Tools to attach. Pass get_writer_tools() for file writing capability.
+
+    Returns:
+        Configured CrewAI Agent with Technical Writer role.
+    """
+    if tools is None:
+        tools = []
+
+    return Agent(
+        role="Technical Writer",
+        goal=(
+            "Transform the analyst findings into a polished, structured markdown report "
+            "with sections: Title, Executive Summary, Key Findings, and Sources."
+        ),
+        backstory=(
+            "You are a technical writer who specialises in making complex research "
+            "accessible and well-structured. Your reports are clear, professional, "
+            "and always include proper source attribution."
+        ),
+        llm=_llm,
+        tools=tools,
         verbose=True,
     )

@@ -196,8 +196,8 @@ Add agent → smoke test → manual check → add tools → integration test →
 | Task 6 | Integration Tests: Research Agent + Tools | done |
 | Task 7 | Analyst Agent (Iteration 3) | done |
 | Task 8 | Tests: Analyst + 2-Agent Pipeline | done |
-| Task 9 | Writer Agent + Full Pipeline (Iteration 4) | pending |
-| Task 10 | End-to-End Tests + Output Validation | pending |
+| Task 9 | Writer Agent + Full Pipeline (Iteration 4) | done |
+| Task 10 | End-to-End Tests + Output Validation | done |
 | Task 11 | Observability (Langfuse) | pending |
 | Task 12 | Output & Sample Report | pending |
 | Task 13 | Documentation | pending |
