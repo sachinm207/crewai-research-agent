@@ -197,6 +197,6 @@ Add agent → smoke test → manual check → add tools → integration test →
 | Task 9 | Writer Agent + Full Pipeline (Iteration 4) | done |
 | Task 10 | End-to-End Tests + Output Validation | done |
 | Task 11 | Observability (Langfuse) | done |
-| Task 12 | Output & Sample Report | pending |
+| Task 12 | Output & Sample Report | done |
 | Task 13 | Documentation | pending |
 | Task 14 | Final Polish | pending |

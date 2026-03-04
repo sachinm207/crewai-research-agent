@@ -28,7 +28,7 @@ input and produces a structured, readable markdown research report — automatic
 
 ### Example invocation
 ```bash
-python src/main.py --topic "impact of AI on healthcare"
+python main.py --topic "impact of AI on healthcare"
 ```
 
 ### Example output file: `outputs/report_20260513_143022.md`
@@ -119,10 +119,10 @@ User Input (topic)
 
 The project is considered complete when:
 
-- [ ] Running `python src/main.py --topic "<any topic>"` completes without errors
-- [ ] A markdown report is saved to `outputs/` with all required sections
-- [ ] The report contains at least 3 key findings with source references
-- [ ] The system works for at least 3 different topics (tested manually)
+- [x] Running `python main.py --topic "<any topic>"` completes without errors
+- [x] A markdown report is saved to `outputs/` with all required sections
+- [x] The report contains at least 3 key findings with source references
+- [x] The system works for at least 3 different topics (tested manually)
 - [ ] README.md explains the project clearly enough for a non-technical reader
 
 ---
