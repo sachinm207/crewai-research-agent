@@ -160,13 +160,11 @@ Add agent → smoke test → manual check → add tools → integration test →
 ---
 
 ### TASK 13 — Documentation
-**Goal:** Resume-ready README, docstrings, writeups.
+**Goal:** Resume-ready README and clean code docstrings.
 
 - [ ] 13.0 Read SPEC.md §1 — README intro must match problem statement
 - [ ] 13.1 Complete `README.md` — fill all TODO placeholders
 - [ ] 13.2 Add Google-style docstrings to all `.py` files
-- [ ] 13.3 Write `blog.md` (1200–1500 words)
-- [ ] 13.4 Write `simple-explanation.md` (200–300 words)
 - [ ] 13.N README examples work; diagram matches SPEC.md §5
 
 ---
@@ -198,7 +196,7 @@ Add agent → smoke test → manual check → add tools → integration test →
 | Task 8 | Tests: Analyst + 2-Agent Pipeline | done |
 | Task 9 | Writer Agent + Full Pipeline (Iteration 4) | done |
 | Task 10 | End-to-End Tests + Output Validation | done |
-| Task 11 | Observability (Langfuse) | pending |
+| Task 11 | Observability (Langfuse) | done |
 | Task 12 | Output & Sample Report | pending |
 | Task 13 | Documentation | pending |
 | Task 14 | Final Polish | pending |
