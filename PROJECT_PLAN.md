@@ -199,4 +199,4 @@ Add agent → smoke test → manual check → add tools → integration test →
 | Task 11 | Observability (Langfuse) | done |
 | Task 12 | Output & Sample Report | done |
 | Task 13 | Documentation | done |
-| Task 14 | Final Polish | pending |
+| Task 14 | Final Polish | done |

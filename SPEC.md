@@ -123,7 +123,7 @@ The project is considered complete when:
 - [x] A markdown report is saved to `outputs/` with all required sections
 - [x] The report contains at least 3 key findings with source references
 - [x] The system works for at least 3 different topics (tested manually)
-- [ ] README.md explains the project clearly enough for a non-technical reader
+- [x] README.md explains the project clearly enough for a non-technical reader
 
 ---
 
